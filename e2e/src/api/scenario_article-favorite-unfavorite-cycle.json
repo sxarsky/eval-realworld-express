@@ -1,0 +1,113 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\": {\"title\": \"Favorite Toggle Test\", \"description\": \"Testing favorites toggle behavior\", \"body\": \"Test body content for favorites\"}}",
+    "ResponseBody": "{\"article\": {\"slug\": \"favorite-toggle-test\", \"title\": \"Favorite Toggle Test\", \"description\": \"Testing favorites toggle behavior\", \"body\": \"Test body content for favorites\", \"tagList\": [], \"favorited\": false, \"favoritesCount\": 0, \"author\": {\"username\": \"testuser\", \"bio\": null, \"image\": null, \"following\": false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-08-21T23:42:38.735Z",
+    "Scheme": "http",
+    "scenarioName": "article-favorite-unfavorite-cycle",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{}",
+    "ResponseBody": "{\"article\": {\"slug\": \"favorite-toggle-test\", \"title\": \"Favorite Toggle Test\", \"favorited\": true, \"favoritesCount\": 1}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/favorite-toggle-test/favorite",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-08-21T23:42:39.735Z",
+    "Scheme": "http",
+    "scenarioName": "article-favorite-unfavorite-cycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\": {\"slug\": \"favorite-toggle-test\", \"title\": \"Favorite Toggle Test\", \"favorited\": false, \"favoritesCount\": 0}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/favorite-toggle-test/favorite",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-08-21T23:42:40.735Z",
+    "Scheme": "http",
+    "scenarioName": "article-favorite-unfavorite-cycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/favorite-toggle-test",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-08-21T23:42:41.735Z",
+    "Scheme": "http",
+    "scenarioName": "article-favorite-unfavorite-cycle"
+  }
+]
