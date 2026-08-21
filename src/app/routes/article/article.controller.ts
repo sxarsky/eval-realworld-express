@@ -7,6 +7,7 @@ import {
   deleteComment,
   favoriteArticle,
   getArticle,
+  publishArticle,
   getArticles,
   getCommentsByArticle,
   getFeed,
@@ -233,6 +234,26 @@ router.delete(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const article = await unfavoriteArticle(req.params.slug, req.auth?.user?.id);
+      res.json({ article });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Publish a draft article
+ * @auth required
+ * @route {POST} /articles/:slug/publish
+ * @param slug slug of the article
+ * @returns article the published article
+ */
+router.post(
+  '/articles/:slug/publish',
+  auth.required,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const article = await publishArticle(req.params.slug, req.auth?.user?.id);
       res.json({ article });
     } catch (error) {
       next(error);
