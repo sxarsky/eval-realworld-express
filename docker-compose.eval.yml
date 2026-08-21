@@ -1,0 +1,97 @@
+# RealWorld / Conduit API (Express + Prisma) needs Postgres, which upstream
+# does not ship — the repo has only a Dockerfile that expects a prebuilt
+# dist/api (see project.json's docker-build target) and no docker-compose
+# file at all.
+#
+# Brings up:
+#   1. Postgres for the app's DATABASE_URL (schema lives at src/prisma/schema.prisma)
+#   2. The app, run from the *patched* source in the cloned repo:
+#      - node:20 base image (Debian-based — has the system libs Prisma's
+#        query engine needs; avoids musl/Alpine engine-binary mismatches)
+#      - `.:/app` bind mount so the container sees the diff.patch'd source
+#      - npm ci + prisma generate/migrate deploy/db seed + `nx build api`,
+#        all run from source — mirrors the README's documented production
+#        flow (`npm ci && npx prisma migrate deploy && node dist/api/main.js`)
+#        instead of the upstream Dockerfile's "COPY prebuilt dist/api", which
+#        has nothing to copy for a patched checkout that was never built.
+#
+# node_modules and the nx/esbuild build output live in named volumes, not the
+# bind mount: native Prisma engine binaries and esbuild's dist/ output churn
+# on every start and don't need to round-trip through the host filesystem —
+# see 13-prefect's docker-compose.eval.yml comment on the same shape (SQLite
+# there, node_modules/dist here) for why write-heavy paths on a bind mount
+# misbehave.
+#
+# Invoked by scripts/testbot/eval-testbot.sh with `--project-directory <cloned-repo>`
+# so `.:/app` binds to the patched source tree.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: realworld
+      POSTGRES_PASSWORD: realworld
+      POSTGRES_DB: realworld
+    volumes:
+      - realworld-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U realworld -d realworld"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  api:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - .:/app
+      - realworld-node-modules:/app/node_modules
+      - realworld-dist:/app/dist
+    environment:
+      DATABASE_URL: postgres://realworld:realworld@postgres:5432/realworld
+      JWT_SECRET: skyramp-eval-jwt-secret
+      PORT: "3000"
+      # Deliberately NOT NODE_ENV=production: `npm ci` skips devDependencies
+      # under NODE_ENV=production, and ts-node/nx/esbuild/typescript (needed
+      # to run `prisma db seed` and `nx build`) are all devDependencies here.
+      # Nx checks is-ci to decide whether to prompt about Nx Cloud on first
+      # run; without this it can block on stdin the container doesn't have.
+      CI: "true"
+      NX_DAEMON: "false"
+      # `.nx/cache` lives in the bind-mounted repo. In a multi-PR scenario
+      # (depends_on_pr / c1+c2) the first container builds and writes cache
+      # artifacts, then the second container — different machine ID — refuses
+      # them with "local cache artifact ... was not generated on this machine"
+      # and `nx build` hard-fails, taking the API container down before the
+      # agent ever runs. Skipping the read-through cache is cheaper and more
+      # predictable here than `nx reset`, since each eval build is cold anyway.
+      NX_SKIP_NX_CACHE: "true"
+    command: >
+      bash -c "
+        if [ ! -f node_modules/.package-lock.json ]; then
+          echo 'Installing dependencies (first run, cached in named volume after)...' &&
+          npm ci --no-audit --no-fund --include=dev
+        fi &&
+        npx prisma generate &&
+        npx prisma migrate deploy &&
+        (npx prisma db seed || echo 'seed skipped/partial (non-fatal) — most randomly generated article titles trip the slug-validation this fixture is testing, which is expected') &&
+        rm -rf .nx/cache &&
+        npx nx build api &&
+        node dist/api/main.js
+      "
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3000/', r => process.exit(r.statusCode===200?0:1)).on('error', () => process.exit(1))\""]
+      interval: 5s
+      timeout: 5s
+      retries: 90
+      start_period: 60s
+
+volumes:
+  realworld-pgdata:
+  realworld-node-modules:
+  realworld-dist:
