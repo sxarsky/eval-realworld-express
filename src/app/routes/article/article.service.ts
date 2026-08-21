@@ -650,3 +650,41 @@ export const unfavoriteArticle = async (slugPayload: string, id: number) => {
 
   return result;
 };
+
+export async function publishArticle(slug: string, userId: number) {
+  const article = await prisma.article.findUnique({
+    where: { slug },
+    include: { author: { select: { id: true, username: true } }, favoritedBy: { select: { id: true } }, tagList: true },
+  });
+
+  if (!article) {
+    const err = new Error('Article not found') as any;
+    err.status = 404;
+    throw err;
+  }
+
+  if (article.authorId !== userId) {
+    const err = new Error('Forbidden') as any;
+    err.status = 403;
+    throw err;
+  }
+
+  if ((article as any).publishStatus === 'published') {
+    const err = new Error('Article is already published') as any;
+    err.status = 422;
+    throw err;
+  }
+
+  const updated = await prisma.article.update({
+    where: { slug },
+    data: { publishStatus: 'published' } as any,
+    include: {
+      tagList: { select: { name: true } },
+      author: { select: { username: true, bio: true, image: true, followedBy: true } },
+      favoritedBy: true,
+      _count: { select: { favoritedBy: true } },
+    },
+  });
+
+  return articleMapper(updated, userId);
+}
