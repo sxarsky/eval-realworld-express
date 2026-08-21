@@ -650,3 +650,42 @@ export const unfavoriteArticle = async (slugPayload: string, id: number) => {
 
   return result;
 };
+
+export async function getFavoritesFeed(
+  offset: number,
+  limit: number,
+  userId: number,
+) {
+  const me = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { following: { select: { id: true } } },
+  });
+  const followingIds = me?.following.map((u) => u.id) ?? [];
+
+  const [articles, articlesCount] = await Promise.all([
+    prisma.article.findMany({
+      where: {
+        favoritedBy: { some: { id: { in: followingIds } } },
+      },
+      orderBy: { createdAt: 'desc' },
+      skip: offset || 0,
+      take: limit || 20,
+      include: {
+        tagList: { select: { name: true } },
+        author: { select: { username: true, bio: true, image: true, followedBy: true } },
+        favoritedBy: true,
+        _count: { select: { favoritedBy: true } },
+      },
+    }),
+    prisma.article.count({
+      where: {
+        favoritedBy: { some: { id: { in: followingIds } } },
+      },
+    }),
+  ]);
+
+  return {
+    articles: articles.map((article) => articleMapper(article, userId)),
+    articlesCount,
+  };
+}

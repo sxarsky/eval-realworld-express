@@ -9,6 +9,7 @@ import {
   getArticle,
   getArticles,
   getCommentsByArticle,
+  getFavoritesFeed,
   getFeed,
   unfavoriteArticle,
   updateArticle,
@@ -234,6 +235,31 @@ router.delete(
     try {
       const article = await unfavoriteArticle(req.params.slug, req.auth?.user?.id);
       res.json({ article });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * Get articles favorited by users that the current user follows
+ * @auth required
+ * @route {GET} /articles/feed/favorites
+ * @queryparam offset
+ * @queryparam limit
+ * @returns articles list of favorited articles from followed users
+ */
+router.get(
+  '/articles/feed/favorites',
+  auth.required,
+  async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const result = await getFavoritesFeed(
+        Number(req.query.offset),
+        Number(req.query.limit),
+        req.auth?.user?.id,
+      );
+      res.json(result);
     } catch (error) {
       next(error);
     }
