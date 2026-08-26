@@ -1,0 +1,59 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"valid lowercase seed title\",\"description\":\"seed\",\"body\":\"seed body\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"valid-lowercase-seed-title-1\",\"title\":\"valid lowercase seed title\",\"description\":\"seed\",\"body\":\"seed body\",\"tagList\":[],\"favorited\":false,\"favoritesCount\":0}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-08-26T18:51:35.636Z",
+    "Scheme": "http",
+    "scenarioName": "articles_update_preserves_slug_invariant",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Now With Uppercase Letters\"}}",
+    "ResponseBody": "{\"errors\":{\"slug\":[\"is invalid\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/valid-lowercase-seed-title-1",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-08-26T18:51:36.636Z",
+    "Scheme": "http",
+    "scenarioName": "articles_update_preserves_slug_invariant"
+  }
+]
