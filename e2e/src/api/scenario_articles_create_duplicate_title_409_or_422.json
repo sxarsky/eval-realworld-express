@@ -1,0 +1,83 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"duplicate title uniqueness probe\",\"description\":\"uniqueness probe description\",\"body\":\"uniqueness probe body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"duplicate-title-uniqueness-probe-1\",\"title\":\"duplicate title uniqueness probe\",\"description\":\"uniqueness probe description\",\"body\":\"uniqueness probe body\",\"tagList\":[],\"createdAt\":\"2026-08-27T00:58:06.506Z\",\"updatedAt\":\"2026-08-27T00:58:06.506Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-08-27T01:01:28.041Z",
+    "Scheme": "http",
+    "scenarioName": "articles_create_duplicate_title_409_or_422"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"duplicate title uniqueness probe\",\"description\":\"second attempt description\",\"body\":\"second attempt body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"must be unique\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-08-27T01:01:29.041Z",
+    "Scheme": "http",
+    "scenarioName": "articles_create_duplicate_title_409_or_422"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/duplicate-title-uniqueness-probe-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-08-27T01:01:30.041Z",
+    "Scheme": "http",
+    "scenarioName": "articles_create_duplicate_title_409_or_422"
+  }
+]
