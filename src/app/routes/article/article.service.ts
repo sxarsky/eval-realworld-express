@@ -177,6 +177,13 @@ export const createArticle = async (article: any, id: number) => {
 
   const slug = `${slugify(title)}-${id}`;
 
+  // Reject slugs that don't resolve to a clean [a-z0-9-] token (see
+  // specs/slug-validation.md).
+  const SLUG_REGEX = /^[a-z0-9-]+$/;
+  if (!SLUG_REGEX.test(slug)) {
+    throw new HttpException(400, { errors: { slug: ['is invalid'] } });
+  }
+
   const existingTitle = await prisma.article.findUnique({
     where: {
       slug,
