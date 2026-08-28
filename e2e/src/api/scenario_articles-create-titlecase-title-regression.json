@@ -1,0 +1,56 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"How To Train Your Dragon\",\"description\":\"Ever wonder how?\",\"body\":\"You have to believe\",\"tagList\":[\"dragons\",\"training\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"how-to-train-your-dragon-13\",\"title\":\"How To Train Your Dragon\",\"description\":\"Ever wonder how?\",\"body\":\"You have to believe\",\"tagList\":[\"dragons\",\"training\"],\"favorited\":false,\"favoritesCount\":0}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:12.831Z",
+    "Scheme": "http",
+    "scenarioName": "articles-create-titlecase-title-regression"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"how-to-train-your-dragon-13\",\"title\":\"How To Train Your Dragon\",\"description\":\"Ever wonder how?\",\"body\":\"You have to believe\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/how-to-train-your-dragon-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:13.831Z",
+    "Scheme": "http",
+    "scenarioName": "articles-create-titlecase-title-regression"
+  }
+]

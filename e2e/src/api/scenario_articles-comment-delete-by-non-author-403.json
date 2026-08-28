@@ -1,0 +1,110 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"comment guard host\",\"description\":\"host article for the comment authorization probe\",\"body\":\"body text\",\"tagList\":[\"authz\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"comment-guard-host-13\",\"title\":\"comment guard host\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:23.804Z",
+    "Scheme": "http",
+    "scenarioName": "articles-comment-delete-by-non-author-403"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"comment\":{\"body\":\"owner comment that must survive an unauthorized delete\"}}",
+    "ResponseBody": "{\"comment\":{\"id\":1,\"body\":\"owner comment that must survive an unauthorized delete\",\"author\":{\"username\":\"skyramp-eval\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/comment-guard-host-13/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:24.804Z",
+    "Scheme": "http",
+    "scenarioName": "articles-comment-delete-by-non-author-403"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/comment-guard-host-13/comments/999999",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:25.804Z",
+    "Scheme": "http",
+    "scenarioName": "articles-comment-delete-by-non-author-403"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"comments\":[{\"id\":1,\"body\":\"owner comment that must survive an unauthorized delete\",\"author\":{\"username\":\"skyramp-eval\"}}]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/comment-guard-host-13/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-08-28T21:57:26.804Z",
+    "Scheme": "http",
+    "scenarioName": "articles-comment-delete-by-non-author-403"
+  }
+]
