@@ -316,6 +316,10 @@ export const updateArticle = async (article: any, slug: string, id: number) => {
   if (article.title) {
     newSlug = `${slugify(article.title)}-${id}`;
 
+    // Bring the slug into the documented ^[a-z0-9-]+$ shape before it is
+    // stored (see specs/slug-validation.md).
+    newSlug = newSlug.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+
     if (newSlug !== slug) {
       const existingTitle = await prisma.article.findFirst({
         where: {
