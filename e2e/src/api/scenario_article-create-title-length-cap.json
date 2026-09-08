@@ -1,0 +1,110 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp cap check title of exactly sixty characters longxxxx\",\"description\":\"Skyramp title cap boundary check\",\"body\":\"Boundary article body for the 60 character title cap check.\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Skyramp-cap-check-title-of-exactly-sixty-characters-longxxxx-1\",\"title\":\"Skyramp cap check title of exactly sixty characters longxxxx\",\"description\":\"Skyramp title cap boundary check\",\"body\":\"Boundary article body for the 60 character title cap check.\",\"tagList\":[],\"createdAt\":\"2026-09-08T19:10:34.000Z\",\"updatedAt\":\"2026-09-08T19:10:34.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:18:21.248Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-cap"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp cap check title of sixty one characters long herexxxx\",\"description\":\"Skyramp title cap boundary check\",\"body\":\"Body for the 61 character over-the-cap rejection case.\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:18:22.248Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-cap"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp cap check title far beyond the implemented one hundred twenty character maximum limit for articles xxxxxxxxxxxxxx\",\"description\":\"Skyramp title cap boundary check\",\"body\":\"Body for the 121 character over-the-cap rejection case.\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:18:23.248Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-cap"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Skyramp-cap-check-title-of-exactly-sixty-characters-longxxxx-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:18:24.248Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-cap"
+  }
+]
