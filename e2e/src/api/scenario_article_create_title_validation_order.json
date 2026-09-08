@@ -1,0 +1,164 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp validation order article title\",\"description\":\"Validation order description\",\"body\":\"Validation order body\",\"tagList\":[\"skyramp\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Skyramp-validation-order-article-title-13\",\"title\":\"Skyramp validation order article title\",\"description\":\"Validation order description\",\"body\":\"Validation order body\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:45.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp validation order article title\",\"description\":\"Duplicate description\",\"body\":\"Duplicate body\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"must be unique\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:46.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp boundary article title holding exactly one hundred and twenty characters accepted by create endpoint alpha bravos\",\"description\":\"Ordering description\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:47.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"Missing title description\",\"body\":\"Missing title body\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:48.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp missing description article title\",\"body\":\"Missing description body\"}}",
+    "ResponseBody": "{\"errors\":{\"description\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:49.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Skyramp-validation-order-article-title-13",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-08T19:19:50.371Z",
+    "Scheme": "http",
+    "scenarioName": "article_create_title_validation_order"
+  }
+]
