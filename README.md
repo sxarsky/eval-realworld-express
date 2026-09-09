@@ -62,6 +62,12 @@ The project includes a seed script to populate the database:
 npx prisma db seed
 ```
 
+## Content limits
+
+Article bodies are limited to 20,000 characters. A request whose body is
+longer is rejected with HTTP 422 and `{"errors": {"body": ["is too long"]}}`.
+See [specs/article-limits.md](specs/article-limits.md) for the full rules.
+
 ## Deploy on a remote server
 
 Run the following command to:
