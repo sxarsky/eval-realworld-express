@@ -1,0 +1,113 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"partial update\",\"description\":\"original description\",\"body\":\"SKYRAMP_BODY_600_CHARS\",\"tagList\":[\"dragons\",\"training\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"partial-update-13\",\"title\":\"partial update\",\"description\":\"original description\",\"body\":\"SKYRAMP_BODY_600_CHARS\",\"tagList\":[\"dragons\",\"training\"],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:23.223Z",
+    "Scheme": "http",
+    "scenarioName": "article_update_omitting_body_preserves_content",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"updated description\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"partial-update-13\",\"title\":\"partial update\",\"description\":\"updated description\",\"body\":\"SKYRAMP_BODY_600_CHARS\",\"tagList\":[\"dragons\",\"training\"],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/partial-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:24.223Z",
+    "Scheme": "http",
+    "scenarioName": "article_update_omitting_body_preserves_content"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"partial-update-13\",\"title\":\"partial update\",\"description\":\"updated description\",\"body\":\"SKYRAMP_BODY_600_CHARS\",\"tagList\":[\"dragons\",\"training\"],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/partial-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:25.223Z",
+    "Scheme": "http",
+    "scenarioName": "article_update_omitting_body_preserves_content"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/partial-update-13",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:26.223Z",
+    "Scheme": "http",
+    "scenarioName": "article_update_omitting_body_preserves_content"
+  }
+]
