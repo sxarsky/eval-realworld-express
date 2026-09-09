@@ -7,17 +7,32 @@ import {
 
 describe('ArticleService', () => {
   describe('deleteComment', () => {
-    test('should throw an error ', () => {
+    test('should throw an error if the comment is not found', async () => {
       // Given
       const id = 123;
-      const idUser = 456;
+      const requester = { id: 456, email: 'realworld@me' };
 
       // When
       // @ts-ignore
-      prismaMock.comment.findFirst.mockResolvedValue(null);
+      prismaMock.comment.findUnique.mockResolvedValue(null);
 
       // Then
-      expect(deleteComment(id, idUser)).rejects.toThrowError();
+      await expect(deleteComment(id, requester)).rejects.toThrowError();
+    });
+
+    test('should delete the comment of the requester', async () => {
+      // Given
+      const id = 123;
+      const requester = { id: 456, email: 'realworld@me' };
+
+      // When
+      // @ts-ignore
+      prismaMock.comment.findUnique.mockResolvedValue({ id });
+      // @ts-ignore
+      prismaMock.comment.deleteMany.mockResolvedValue({ count: 1 });
+
+      // Then
+      await expect(deleteComment(id, requester)).resolves.toBeUndefined();
     });
   });
 

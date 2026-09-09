@@ -3,6 +3,7 @@ declare namespace Express {
     auth?: {
       user?: {
         id?: number;
+        email?: string;
       };
     };
   }

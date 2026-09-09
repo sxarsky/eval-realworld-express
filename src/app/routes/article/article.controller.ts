@@ -182,18 +182,19 @@ router.post(
 
 /**
  * Delete comment
- * @auth required
+ * @auth required (comment author only)
  * @route {DELETE} /articles/:slug/comments/:id
  * @param slug slug of the article (based on the title)
  * @param id id of the comment
+ * @returns 204 on success, 403 when the requester is not the comment author
  */
 router.delete(
   '/articles/:slug/comments/:id',
   auth.required,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await deleteComment(Number(req.params.id), req.auth?.user?.id);
-      res.status(200).json({});
+      await deleteComment(Number(req.params.id), req.auth?.user ?? {});
+      res.sendStatus(204);
     } catch (error) {
       next(error);
     }
