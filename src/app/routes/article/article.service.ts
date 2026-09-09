@@ -5,6 +5,8 @@ import profileMapper from '../profile/profile.utils';
 import articleMapper from './article.mapper';
 import { Tag } from '../tag/tag.model';
 
+const MAX_BODY_LENGTH = 10000;
+
 const buildFindAllQuery = (query: any, id: number | undefined) => {
   const queries: any = [];
   const orAuthorQuery = [];
@@ -175,6 +177,10 @@ export const createArticle = async (article: any, id: number) => {
     throw new HttpException(422, { errors: { body: ["can't be blank"] } });
   }
 
+  if (body.length > MAX_BODY_LENGTH) {
+    throw new HttpException(422, { errors: { body: ['is too long'] } });
+  }
+
   const slug = `${slugify(title)}-${id}`;
 
   const existingTitle = await prisma.article.findUnique({
@@ -311,6 +317,10 @@ export const updateArticle = async (article: any, slug: string, id: number) => {
     throw new HttpException(403, {
       message: 'You are not authorized to update this article',
     });
+  }
+
+  if (article.body && article.body.length > MAX_BODY_LENGTH) {
+    throw new HttpException(422, { errors: { body: ['is too long'] } });
   }
 
   if (article.title) {
