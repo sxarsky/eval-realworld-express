@@ -22,123 +22,96 @@ describe('ArticleService', () => {
   });
 
   describe('favoriteArticle', () => {
-    test('should return the favorited article', async () => {
-      // Given
-      const slug = 'How-to-train-your-dragon';
-      const username = 'RealWorld';
+    const slug = 'how-to-train-your-dragon';
+    const userId = 123;
 
-      const mockedUserResponse = {
-        id: 123,
+    const mockedArticleResponse = {
+      id: 1,
+      slug,
+      title: 'How to train your dragon',
+      description: '',
+      body: '',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      authorId: 456,
+      favoritesCount: 1,
+      tagList: [],
+      favoritedBy: [{ id: userId }],
+      author: {
         username: 'RealWorld',
-        email: 'realworld@me',
-        password: '1234',
         bio: null,
         image: null,
-        token: '',
-        demo: false,
-      };
+        followedBy: [],
+      },
+    };
 
-      const mockedArticleResponse = {
-        id: 123,
-        slug: 'How-to-train-your-dragon',
-        title: 'How to train your dragon',
-        description: '',
-        body: '',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        authorId: 456,
-        tagList: [],
-        favoritedBy: [],
-        author: {
-          username: 'RealWorld',
-          bio: null,
-          image: null,
-          followedBy: [],
-        },
-      };
-
+    test('should return the favorited article with its favorites count', async () => {
       // When
       // @ts-ignore
-      prismaMock.user.findUnique.mockResolvedValue(mockedUserResponse);
+      prismaMock.article.findUnique.mockResolvedValue({ favoritedBy: [] });
       // @ts-ignore
       prismaMock.article.update.mockResolvedValue(mockedArticleResponse);
 
       // Then
-      await expect(favoriteArticle(slug, mockedUserResponse.id)).resolves.toHaveProperty(
-        'favoritesCount',
-      );
+      await expect(favoriteArticle(slug, userId)).resolves.toMatchObject({
+        favorited: true,
+        favoritesCount: 1,
+      });
     });
 
-    test('should throw an error if no user is found', async () => {
-      // Given
-      const id = 123;
-      const slug = 'how-to-train-your-dragon';
-      const username = 'RealWorld';
-
+    test('should throw an error if the article is not found', async () => {
       // When
-      prismaMock.user.findUnique.mockResolvedValue(null);
+      prismaMock.article.findUnique.mockResolvedValue(null);
 
       // Then
-      await expect(favoriteArticle(slug, id)).rejects.toThrowError();
+      await expect(favoriteArticle(slug, userId)).rejects.toThrowError();
     });
   });
-  describe('unfavoriteArticle', () => {
-    test('should return the unfavorited article', async () => {
-      // Given
-      const slug = 'How-to-train-your-dragon';
-      const username = 'RealWorld';
 
-      const mockedUserResponse = {
-        id: 123,
+  describe('unfavoriteArticle', () => {
+    const slug = 'how-to-train-your-dragon';
+    const userId = 123;
+
+    const mockedArticleResponse = {
+      id: 1,
+      slug,
+      title: 'How to train your dragon',
+      description: '',
+      body: '',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      authorId: 456,
+      favoritesCount: 0,
+      tagList: [],
+      favoritedBy: [],
+      author: {
         username: 'RealWorld',
-        email: 'realworld@me',
-        password: '1234',
         bio: null,
         image: null,
-        token: '',
-        demo: false,
-      };
+        followedBy: [],
+      },
+    };
 
-      const mockedArticleResponse = {
-        id: 123,
-        slug: 'How-to-train-your-dragon',
-        title: 'How to train your dragon',
-        description: '',
-        body: '',
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        authorId: 456,
-        tagList: [],
-        favoritedBy: [],
-        author: {
-          username: 'RealWorld',
-          bio: null,
-          image: null,
-          followedBy: [],
-        },
-      };
-
+    test('should return the unfavorited article with its favorites count', async () => {
       // When
-      prismaMock.user.findUnique.mockResolvedValue(mockedUserResponse);
+      // @ts-ignore
+      prismaMock.article.findUnique.mockResolvedValue({ id: 1 });
+      // @ts-ignore
       prismaMock.article.update.mockResolvedValue(mockedArticleResponse);
 
       // Then
-      await expect(unfavoriteArticle(slug, mockedUserResponse.id)).resolves.toHaveProperty(
-        'favoritesCount',
-      );
+      await expect(unfavoriteArticle(slug, userId)).resolves.toMatchObject({
+        favorited: false,
+        favoritesCount: 0,
+      });
     });
 
-    test('should throw an error if no user is found', async () => {
-      // Given
-      const id = 123;
-      const slug = 'how-to-train-your-dragon';
-      const username = 'RealWorld';
-
+    test('should throw an error if the article is not found', async () => {
       // When
-      prismaMock.user.findUnique.mockResolvedValue(null);
+      prismaMock.article.findUnique.mockResolvedValue(null);
 
       // Then
-      await expect(unfavoriteArticle(slug, id)).rejects.toThrowError();
+      await expect(unfavoriteArticle(slug, userId)).rejects.toThrowError();
     });
   });
 });
