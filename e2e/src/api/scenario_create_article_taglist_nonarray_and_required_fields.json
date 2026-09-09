@@ -1,0 +1,149 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Tag nonarray check\",\"description\":\"Asserts a non-array tagList is treated as no tags\",\"body\":\"tagList is the string node rather than an array.\",\"tagList\":\"node\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"tag-nonarray-check-1\",\"title\":\"Tag nonarray check\",\"description\":\"Asserts a non-array tagList is treated as no tags\",\"body\":\"tagList is the string node rather than an array.\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:33.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Tag nonarray check\",\"description\":\"Duplicate of the article created in step 1\",\"body\":\"Same title, so the same slug.\",\"tagList\":[\"node\"]}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"must be unique\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:34.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"No title supplied\",\"body\":\"b\",\"tagList\":[\"node\"]}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:35.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Missing description check\",\"body\":\"b\",\"tagList\":[\"node\"]}}",
+    "ResponseBody": "{\"errors\":{\"description\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:36.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Missing body check\",\"description\":\"No body supplied\",\"tagList\":[\"node\"]}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:37.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/tag-nonarray-check-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:38.769Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_taglist_nonarray_and_required_fields"
+  }
+]
