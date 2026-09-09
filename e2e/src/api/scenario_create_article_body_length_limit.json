@@ -1,0 +1,233 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit create\",\"description\":\"body length boundary\",\"body\":\"BODY_PLACEHOLDER_20000\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-create-13\",\"title\":\"Skyramp body limit create\",\"description\":\"body length boundary\",\"body\":\"BODY_PLACEHOLDER_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:13.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-create-13\",\"title\":\"Skyramp body limit create\",\"description\":\"body length boundary\",\"body\":\"BODY_PLACEHOLDER_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/skyramp-body-limit-create-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:14.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit over\",\"description\":\"over the limit\",\"body\":\"BODY_PLACEHOLDER_20001\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:15.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit blank\",\"description\":\"blank body\",\"body\":\"\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:16.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit missing\",\"description\":\"no body key\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:17.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"no title key\",\"body\":\"short body\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:18.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit no description\",\"body\":\"short body\"}}",
+    "ResponseBody": "{\"errors\":{\"description\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:19.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/skyramp-body-limit-create-13",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:20.750Z",
+    "Scheme": "http",
+    "scenarioName": "create_article_body_length_limit"
+  }
+]
