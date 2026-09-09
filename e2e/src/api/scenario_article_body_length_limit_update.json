@@ -1,0 +1,167 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"body limit update\",\"description\":\"body length boundary on update\",\"body\":\"initial short body\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"body-limit-update-13\",\"title\":\"body limit update\",\"description\":\"body length boundary on update\",\"body\":\"initial short body\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:11.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"SKYRAMP_BODY_20000_CHARS\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"body-limit-update-13\",\"title\":\"body limit update\",\"description\":\"body length boundary on update\",\"body\":\"SKYRAMP_BODY_20000_CHARS\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:12.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"body-limit-update-13\",\"title\":\"body limit update\",\"description\":\"body length boundary on update\",\"body\":\"SKYRAMP_BODY_20000_CHARS\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:13.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"SKYRAMP_BODY_20001_CHARS\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:14.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"short body for a slug that does not exist\"}}",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/no-such-article-slug",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:15.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:16.301Z",
+    "Scheme": "http",
+    "scenarioName": "article_body_length_limit_update"
+  }
+]
