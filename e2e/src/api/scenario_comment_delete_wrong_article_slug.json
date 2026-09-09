@@ -1,0 +1,228 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"user\":{\"username\":\"cdslug1\",\"email\":\"cdslug1@example.com\",\"password\":\"pw-author-123\"}}",
+    "ResponseBody": "{\"user\":{\"email\":\"cdslug1@example.com\",\"username\":\"cdslug1\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"token\":\"slug-jwt-token-value\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:02.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "user.username",
+      "user.email"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Unrelated parent article\",\"description\":\"unrelated parent\",\"body\":\"body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Unrelated-parent-article-11\",\"title\":\"Unrelated parent article\",\"description\":\"unrelated parent\",\"body\":\"body\",\"tagList\":[],\"favoritesCount\":0,\"favorited\":false}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:03.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Owning parent article\",\"description\":\"owning parent\",\"body\":\"body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Owning-parent-article-12\",\"title\":\"Owning parent article\",\"description\":\"owning parent\",\"body\":\"body\",\"tagList\":[],\"favoritesCount\":0,\"favorited\":false}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:04.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"comment\":{\"body\":\"comment that belongs to the second article\"}}",
+    "ResponseBody": "{\"comment\":{\"id\":7314,\"body\":\"comment that belongs to the second article\",\"author\":{\"username\":\"cdslug1\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/Owning-parent-article-12/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:05.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"errors\":{\"comment\":[\"not found\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Unrelated-parent-article-11/comments/7314",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:06.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"comments\":[{\"id\":7314,\"body\":\"comment that belongs to the second article\",\"author\":{\"username\":\"cdslug1\"}}]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/Owning-parent-article-12/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:07.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Unrelated-parent-article-11",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:08.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Token SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Owning-parent-article-12",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:50:09.736Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  }
+]
