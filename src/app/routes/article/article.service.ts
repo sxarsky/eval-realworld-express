@@ -524,39 +524,35 @@ export const addComment = async (body: string, slug: string, id: number) => {
   };
 };
 
-export const deleteComment = async (id: number, userId: number) => {
-  const comment = await prisma.comment.findFirst({
+export const deleteComment = async (id: number, requester: { id?: number; email?: string }) => {
+  const comment = await prisma.comment.findUnique({
     where: {
       id,
-      author: {
-        id: userId,
-      },
     },
     select: {
-      author: {
-        select: {
-          id: true,
-          username: true,
-        },
-      },
+      id: true,
     },
   });
 
   if (!comment) {
-    throw new HttpException(404, {});
+    throw new HttpException(404, { errors: { comment: ['not found'] } });
   }
 
-  if (comment.author.id !== userId) {
+  // Only the comment's author may remove it.
+  const { count } = await prisma.comment.deleteMany({
+    where: {
+      id,
+      author: {
+        username: requester.email,
+      },
+    },
+  });
+
+  if (count === 0) {
     throw new HttpException(403, {
       message: 'You are not authorized to delete this comment',
     });
   }
-
-  await prisma.comment.delete({
-    where: {
-      id,
-    },
-  });
 };
 
 export const favoriteArticle = async (slugPayload: string, id: number) => {
