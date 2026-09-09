@@ -1,0 +1,221 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Put body limit article\",\"description\":\"article under test for PUT body limits\",\"body\":\"A short valid article body well within the limit.\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Put-body-limit-article-1\",\"title\":\"Put body limit article\",\"description\":\"article under test for PUT body limits\",\"body\":\"A short valid article body well within the limit.\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:28.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"SKYRAMP_BODY_20001\"}}",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/no-such-article-slug-does-not-exist",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:29.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"SKYRAMP_BODY_20001\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:30.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"Put-body-limit-article-1\",\"title\":\"Put body limit article\",\"description\":\"article under test for PUT body limits\",\"body\":\"A short valid article body well within the limit.\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:31.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"A replacement short body, still well within the limit.\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Put-body-limit-article-1\",\"title\":\"Put body limit article\",\"description\":\"article under test for PUT body limits\",\"body\":\"A replacement short body, still well within the limit.\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:32.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"description updated with body omitted\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Put-body-limit-article-1\",\"title\":\"Put body limit article\",\"description\":\"description updated with body omitted\",\"body\":\"A replacement short body, still well within the limit.\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:33.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"SKYRAMP_BODY_20000\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Put-body-limit-article-1\",\"title\":\"Put body limit article\",\"description\":\"description updated with body omitted\",\"body\":\"SKYRAMP_BODY_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:34.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Put-body-limit-article-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:48:35.568Z",
+    "Scheme": "http",
+    "scenarioName": "article-update-body-length-limit"
+  }
+]

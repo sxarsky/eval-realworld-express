@@ -1,0 +1,86 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Spec limit body article\",\"description\":\"body at the documented 20000-character maximum\",\"body\":\"SKYRAMP_BODY_20000\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"Spec-limit-body-article-1\",\"title\":\"Spec limit body article\",\"description\":\"body at the documented 20000-character maximum\",\"body\":\"SKYRAMP_BODY_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:47:56.459Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-body-at-spec-limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"Spec-limit-body-article-1\",\"title\":\"Spec limit body article\",\"description\":\"body at the documented 20000-character maximum\",\"body\":\"SKYRAMP_BODY_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T04:00:00.000Z\",\"updatedAt\":\"2026-09-09T04:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testuser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/demo-avatar.png\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/Spec-limit-body-article-1",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:47:57.459Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-body-at-spec-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/Spec-limit-body-article-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:47:58.459Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-body-at-spec-limit"
+  }
+]
