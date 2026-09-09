@@ -1,0 +1,194 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Skyramp body limit update\",\"description\":\"update body length boundary\",\"body\":\"initial short body\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-update-13\",\"title\":\"Skyramp body limit update\",\"description\":\"update body length boundary\",\"body\":\"initial short body\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:29.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"BODY_PLACEHOLDER_20000\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-update-13\",\"title\":\"Skyramp body limit update\",\"description\":\"update body length boundary\",\"body\":\"BODY_PLACEHOLDER_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/skyramp-body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:30.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-update-13\",\"title\":\"Skyramp body limit update\",\"description\":\"update body length boundary\",\"body\":\"BODY_PLACEHOLDER_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/skyramp-body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:31.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"BODY_PLACEHOLDER_20001\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/skyramp-body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:32.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"body\":\"BODY_PLACEHOLDER_20001\"}}",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/skyramp-missing-article-slug",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:33.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"description only update\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"skyramp-body-limit-update-13\",\"title\":\"Skyramp body limit update\",\"description\":\"description only update\",\"body\":\"BODY_PLACEHOLDER_20000\",\"tagList\":[],\"createdAt\":\"2026-09-09T00:00:00.000Z\",\"updatedAt\":\"2026-09-09T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "PUT",
+    "Path": "/api/articles/skyramp-body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:34.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/skyramp-body-limit-update-13",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:49:35.065Z",
+    "Scheme": "http",
+    "scenarioName": "update_article_body_length_limit"
+  }
+]
