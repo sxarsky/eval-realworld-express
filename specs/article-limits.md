@@ -5,13 +5,13 @@ through `POST /api/articles` and `PUT /api/articles/:slug`.
 
 ## Body length
 
-The article `body` MUST NOT exceed **20,000** characters. Length is measured
+The article `body` MUST NOT exceed **10,000** characters. Length is measured
 as the number of characters in the submitted string.
 
 A request whose `body` exceeds the limit MUST be rejected with HTTP **422** and
 a body of `{"errors": {"body": ["is too long"]}}`.
 
-A `body` of exactly 20,000 characters or fewer MUST be accepted. The server
+A `body` of exactly 10,000 characters or fewer MUST be accepted. The server
 MUST NOT truncate or otherwise alter a body that is within the limit.
 
 ## Ordering of checks
