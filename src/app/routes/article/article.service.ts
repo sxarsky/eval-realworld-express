@@ -159,9 +159,20 @@ export const getFeed = async (offset: number, limit: number, id: number) => {
   };
 };
 
+const normalizeTags = (tagList: unknown): string[] => {
+  if (!Array.isArray(tagList)) {
+    return [];
+  }
+
+  return tagList
+    .filter((tag: unknown) => typeof tag === 'string')
+    .map((tag: string) => tag.trim().toLowerCase())
+    .filter((tag: string) => tag.length > 0);
+};
+
 export const createArticle = async (article: any, id: number) => {
   const { title, description, body, tagList } = article;
-  const tags = Array.isArray(tagList) ? tagList : [];
+  const tags = normalizeTags(tagList);
 
   if (!title) {
     throw new HttpException(422, { errors: { title: ["can't be blank"] } });
@@ -235,7 +246,11 @@ export const createArticle = async (article: any, id: number) => {
     },
   });
 
-  return articleMapper(createdArticle, id);
+  const result = articleMapper(createdArticle, id);
+
+  // Return the tags in the order they were submitted rather than the order
+  // the database happens to return them in.
+  return { ...result, tagList: tags };
 };
 
 export const getArticle = async (slug: string, id?: number) => {
