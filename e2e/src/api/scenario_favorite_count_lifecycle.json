@@ -1,0 +1,198 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Favorite count lifecycle 7a41\",\"description\":\"favorites count lifecycle\",\"body\":\"body\",\"tagList\":[\"fcltag7a41\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"description\":\"favorites count lifecycle\",\"body\":\"body\",\"tagList\":[\"fcltag7a41\"],\"createdAt\":\"2026-09-09T09:00:00.000Z\",\"updatedAt\":\"2026-09-09T09:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:14.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{}",
+    "ResponseBody": "{\"article\":{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"description\":\"favorites count lifecycle\",\"body\":\"body\",\"tagList\":[\"fcltag7a41\"],\"favorited\":true,\"favoritesCount\":1,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/favorite-count-lifecycle-7a41/favorite",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:15.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{}",
+    "ResponseBody": "{\"article\":{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"description\":\"favorites count lifecycle\",\"body\":\"body\",\"tagList\":[\"fcltag7a41\"],\"favorited\":true,\"favoritesCount\":1,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/favorite-count-lifecycle-7a41/favorite",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:16.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"tagList\":[\"fcltag7a41\"],\"favorited\":true,\"favoritesCount\":1,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/favorite-count-lifecycle-7a41",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:17.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"articles\":[{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"tagList\":[\"fcltag7a41\"],\"favorited\":true,\"favoritesCount\":1,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}],\"articlesCount\":1}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles",
+    "QueryParams": {
+      "tag": [
+        "fcltag7a41"
+      ]
+    },
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:18.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"article\":{\"slug\":\"favorite-count-lifecycle-7a41\",\"title\":\"Favorite count lifecycle 7a41\",\"tagList\":[\"fcltag7a41\"],\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"skyramp-eval\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/favorite-count-lifecycle-7a41/favorite",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:19.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/favorite-count-lifecycle-7a41",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-09T03:51:20.567Z",
+    "Scheme": "http",
+    "scenarioName": "favorite_count_lifecycle"
+  }
+]
