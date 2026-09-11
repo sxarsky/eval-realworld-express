@@ -1,0 +1,204 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"user\":{\"email\":\"scoping@skyramp.test\",\"password\":\"Passw0rd!23\",\"username\":\"scopingUser\"}}",
+    "ResponseBody": "{\"user\":{\"email\":\"scoping@skyramp.test\",\"username\":\"scopingUser\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"token\":\"tokenOfCommentAuthor\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:40.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "user.email",
+      "user.username"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Scoping fixture article one\",\"description\":\"parent scoping fixture one\",\"body\":\"fixture body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"scoping-fixture-article-one-1\",\"title\":\"Scoping fixture article one\",\"description\":\"parent scoping fixture one\",\"body\":\"fixture body\",\"tagList\":[],\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"scopingUser\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:41.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Scoping fixture article two\",\"description\":\"parent scoping fixture two\",\"body\":\"fixture body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"scoping-fixture-article-two-2\",\"title\":\"Scoping fixture article two\",\"description\":\"parent scoping fixture two\",\"body\":\"fixture body\",\"tagList\":[],\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"scopingUser\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:42.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"comment\":{\"body\":\"comment belonging to article one\"}}",
+    "ResponseBody": "{\"comment\":{\"id\":6464,\"body\":\"comment belonging to article one\",\"author\":{\"username\":\"scopingUser\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/scoping-fixture-article-one-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:43.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"errors\":{\"comment\":[\"not found\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/scoping-fixture-article-two-2/comments/6464",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:44.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"comments\":[{\"id\":6464,\"body\":\"comment belonging to article one\",\"author\":{\"username\":\"scopingUser\"}}]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/scoping-fixture-article-one-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:45.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/scoping-fixture-article-one-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:46.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/scoping-fixture-article-two-2",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:47.360Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_wrong_article_slug"
+  }
+]

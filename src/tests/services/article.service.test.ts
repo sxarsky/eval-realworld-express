@@ -34,6 +34,24 @@ describe('ArticleService', () => {
       // Then
       await expect(deleteComment(id, requester)).resolves.toBeUndefined();
     });
+
+    test('should throw a 403 when the requester is not the comment author', async () => {
+      // Given
+      const id = 123;
+      const requester = { id: 456, email: 'realworld@me' };
+
+      // When
+      // @ts-ignore
+      prismaMock.comment.findUnique.mockResolvedValue({ id });
+      // @ts-ignore
+      prismaMock.comment.deleteMany.mockResolvedValue({ count: 0 });
+
+      // Then
+      await expect(deleteComment(id, requester)).rejects.toMatchObject({
+        errorCode: 403,
+        message: { message: 'You are not authorized to delete this comment' },
+      });
+    });
   });
 
   describe('favoriteArticle', () => {
