@@ -1,0 +1,177 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"user\":{\"email\":\"delete-contract@skyramp.test\",\"password\":\"Passw0rd!23\",\"username\":\"deleteContract\"}}",
+    "ResponseBody": "{\"user\":{\"email\":\"delete-contract@skyramp.test\",\"username\":\"deleteContract\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"token\":\"tokenOfCommentAuthor\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:27.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204",
+    "UniqueFields": [
+      "user.email",
+      "user.username"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Delete contract fixture article\",\"description\":\"delete contract fixture\",\"body\":\"fixture body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"delete-contract-fixture-article-1\",\"title\":\"Delete contract fixture article\",\"description\":\"delete contract fixture\",\"body\":\"fixture body\",\"tagList\":[],\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"deleteContract\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:28.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"comment\":{\"body\":\"comment to be deleted by its author\"}}",
+    "ResponseBody": "{\"comment\":{\"id\":5353,\"body\":\"comment to be deleted by its author\",\"author\":{\"username\":\"deleteContract\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/delete-contract-fixture-article-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:29.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/delete-contract-fixture-article-1/comments/5353",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:30.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"comments\":[]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/delete-contract-fixture-article-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:31.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"errors\":{\"comment\":[\"not found\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/delete-contract-fixture-article-1/comments/99999999",
+    "QueryParams": {},
+    "StatusCode": 404,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:32.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/delete-contract-fixture-article-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:33.912Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_author_success_204"
+  }
+]

@@ -1,38 +1,22 @@
-# Skyramp Workspace Configuration for the RealWorld / Conduit API eval.
-# Copied into the cloned repo by eval-testbot.sh before the agent runs.
-#
-# Auth: JWT issued by POST /api/users/login. express-jwt (auth.ts) accepts
-# both "Token <jwt>" (RealWorld spec convention) and "Bearer <jwt>" in the
-# Authorization header — authType: bearer below picks the latter, and
-# get-auth-token.sh outputs the raw JWT as SKYRAMP_TEST_TOKEN.
-#
-# testDirectory points at e2e/src/api rather than either existing test
-# location: src/tests/ holds unit tests that mock Prisma directly (no HTTP,
-# wrong shape for generated black-box API tests), and e2e/src/server/ is an
-# unrelated Nx-generated boilerplate stub (asserts on a "Hello API" response
-# main.ts never returns). e2e/ is still the right jest *project* to land new
-# files in — e2e/jest.config.ts's default testMatch already picks up any
-# *.spec.ts under e2e/src/, with ts-jest wired via e2e/tsconfig.spec.json —
-# so a new e2e/src/api/ subdirectory reuses that config without touching or
-# colliding with the existing stub or the mocked unit tests.
+# Skyramp Workspace Configuration
 workspace:
-  repoName: eval-realworld-express
+  repoName: sxarsky/eval-realworld-express
+  repoUrl: https://github.com/sxarsky/eval-realworld-express
 metadata:
   schemaVersion: v1
-  mcpVersion: 1.0.0
-  executorVersion: v1.0.0
-  createdAt: "2026-08-13T00:00:00Z"
-  updatedAt: "2026-08-13T00:00:00Z"
+  executorVersion: v1.3.44
+  createdAt: "2026-09-11T20:57:08.800Z"
+  updatedAt: "2026-09-11T20:57:08.804Z"
 services:
   - serviceName: realworld-api
     language: typescript
     framework: jest
     testDirectory: e2e/src/api
     api:
-      baseUrl: http://localhost:3000/api
       authType: bearer
       authHeader: Authorization
+      baseUrl: http://localhost:3000/api
     runtimeDetails:
       serverStartCommand: docker compose up -d api
       runtime: docker
-      dockerNetwork: eval-01-realworld-express_default
+      dockerNetwork: realworld-express-eval_default

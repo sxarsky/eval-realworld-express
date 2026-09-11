@@ -1,0 +1,181 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"user\":{\"email\":\"authz-author@skyramp.test\",\"password\":\"Passw0rd!23\",\"username\":\"authzAuthor\"}}",
+    "ResponseBody": "{\"user\":{\"email\":\"authz-author@skyramp.test\",\"username\":\"authzAuthor\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"token\":\"tokenOfCommentAuthor\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:17.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden",
+    "UniqueFields": [
+      "user.email",
+      "user.username"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"user\":{\"email\":\"authz-other@skyramp.test\",\"password\":\"Passw0rd!23\",\"username\":\"authzOther\"}}",
+    "ResponseBody": "{\"user\":{\"email\":\"authz-other@skyramp.test\",\"username\":\"authzOther\",\"bio\":null,\"image\":\"https://api.realworld.io/images/smiley-cyrus.jpeg\",\"token\":\"tokenOfNonAuthor\"}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/users",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:18.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden",
+    "UniqueFields": [
+      "user.email",
+      "user.username"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Authz fixture article\",\"description\":\"authorization boundary fixture\",\"body\":\"fixture body\",\"tagList\":[]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"authz-fixture-article-1\",\"title\":\"Authz fixture article\",\"description\":\"authorization boundary fixture\",\"body\":\"fixture body\",\"tagList\":[],\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"authzAuthor\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:19.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden",
+    "UniqueFields": [
+      "article.title"
+    ]
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"comment\":{\"body\":\"comment written by userA\"}}",
+    "ResponseBody": "{\"comment\":{\"id\":4242,\"body\":\"comment written by userA\",\"author\":{\"username\":\"authzAuthor\"}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles/authz-fixture-article-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:20.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"message\":\"You are not authorized to delete this comment\"}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/authz-fixture-article-1/comments/4242",
+    "QueryParams": {},
+    "StatusCode": 403,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:21.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{\"comments\":[{\"id\":4242,\"body\":\"comment written by userA\",\"author\":{\"username\":\"authzAuthor\"}}]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "GET",
+    "Path": "/api/articles/authz-fixture-article-1/comments",
+    "QueryParams": {},
+    "StatusCode": 200,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:22.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/authz-fixture-article-1",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:51:23.260Z",
+    "Scheme": "http",
+    "scenarioName": "comment_delete_non_author_forbidden"
+  }
+]
