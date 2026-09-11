@@ -1,0 +1,110 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Sixty character boundary title for the article title cap OK!\",\"description\":\"Boundary case at the 60 character cap\",\"body\":\"Body for the 60 character boundary article\",\"tagList\":[\"titlecap\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"boundary-slug-chained-from-step-one\",\"title\":\"Sixty character boundary title for the article title cap OK!\",\"description\":\"Boundary case at the 60 character cap\",\"body\":\"Body for the 60 character boundary article\",\"tagList\":[\"titlecap\"],\"createdAt\":\"2026-09-11T00:00:00.000Z\",\"updatedAt\":\"2026-09-11T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testbot\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:13.600Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Sixty-one character boundary title for the article title cap!\",\"description\":\"One character past the 60 character cap\",\"body\":\"Body for the 61 character over-limit attempt\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:14.600Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Over one hundred twenty one character title used to exercise the legacy one hundred twenty cap the PR replaces with sixty\",\"description\":\"Well past the 60 character cap\",\"body\":\"Body for the 121 character over-limit attempt\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"is too long\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:15.600Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-limit"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/boundary-slug-chained-from-step-one",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:16.600Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-title-length-limit"
+  }
+]

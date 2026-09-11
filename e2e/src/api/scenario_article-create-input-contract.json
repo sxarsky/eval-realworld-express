@@ -1,0 +1,272 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Create input contract anchor article\",\"description\":\"Anchor article for the duplicate slug case\",\"body\":\"Anchor body\",\"tagList\":[\"contract\"]}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"anchor-slug-chained-from-step-one\",\"title\":\"Create input contract anchor article\",\"description\":\"Anchor article for the duplicate slug case\",\"body\":\"Anchor body\",\"tagList\":[\"contract\"],\"createdAt\":\"2026-09-11T00:00:00.000Z\",\"updatedAt\":\"2026-09-11T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testbot\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:29.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Unauthenticated create attempt\",\"description\":\"No Authorization header is sent\",\"body\":\"Unauthenticated body\"}}",
+    "ResponseBody": "{\"status\":\"error\",\"message\":\"missing authorization\"}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 401,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:30.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"description\":\"Title is omitted\",\"body\":\"Body present\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:31.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Missing description case\",\"body\":\"Body present\"}}",
+    "ResponseBody": "{\"errors\":{\"description\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:32.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Missing body case\",\"description\":\"Description present\"}}",
+    "ResponseBody": "{\"errors\":{\"body\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:33.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":1234567890,\"description\":\"Numeric title case\",\"body\":\"Numeric title body\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"can't be blank\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:34.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Create input contract anchor article\",\"description\":\"Duplicate slug case\",\"body\":\"Duplicate slug body\"}}",
+    "ResponseBody": "{\"errors\":{\"title\":[\"must be unique\"]}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 422,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:35.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"article\":{\"title\":\"Non array tagList is coerced\",\"description\":\"tagList sent as a string\",\"body\":\"Coercion body\",\"tagList\":\"not-an-array\"}}",
+    "ResponseBody": "{\"article\":{\"slug\":\"taglist-slug-chained-from-step-eight\",\"title\":\"Non array tagList is coerced\",\"description\":\"tagList sent as a string\",\"body\":\"Coercion body\",\"tagList\":[],\"createdAt\":\"2026-09-11T00:00:00.000Z\",\"updatedAt\":\"2026-09-11T00:00:00.000Z\",\"favorited\":false,\"favoritesCount\":0,\"author\":{\"username\":\"testbot\",\"bio\":null,\"image\":null,\"following\":false}}}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/articles",
+    "QueryParams": {},
+    "StatusCode": 201,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:36.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/anchor-slug-chained-from-step-one",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:37.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  },
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ],
+      "Authorization": [
+        "Bearer SKYRAMP_PLACEHOLDER_TOKEN"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "DELETE",
+    "Path": "/api/articles/taglist-slug-chained-from-step-eight",
+    "QueryParams": {},
+    "StatusCode": 204,
+    "Port": 3000,
+    "Timestamp": "2026-09-11T20:54:38.877Z",
+    "Scheme": "http",
+    "scenarioName": "article-create-input-contract"
+  }
+]
