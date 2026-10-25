@@ -175,6 +175,12 @@ export const createArticle = async (article: any, id: number) => {
     throw new HttpException(422, { errors: { body: ["can't be blank"] } });
   }
 
+  const MAX_TITLE_LENGTH = 120;
+
+  if (title.length > MAX_TITLE_LENGTH) {
+    throw new HttpException(400, { errors: { title: ['is too long'] } });
+  }
+
   const slug = `${slugify(title)}-${id}`;
 
   const existingTitle = await prisma.article.findUnique({
